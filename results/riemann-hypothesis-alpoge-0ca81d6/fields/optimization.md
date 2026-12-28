@@ -28,7 +28,7 @@ Quote the first column. The second shows how much more the screening touched.
 - **With an AI assistant:** give it `packs/README.md`, `packs/optimization.needs.json` and `packs/optimization.jsonl`, and ask your question. The pack holds every theorem listed here with what is needed to judge it.
 - **To read a Lean statement:** `python scripts/gleaner_query.py statement <theorem>` fetches it from the source repository. Read it before relying on a description: descriptions were written by a model.
 - **To take a theorem into your own Lean project:** the pack gives the command for each theorem whose proof needs only the base library; the steps are in `packs/README.md`.
-- **The list of facts** was drafted and reviewed by language models. Each fact is one sentence written to search with, and a sentence can leave out a hypothesis of the theorem it names; where two stronger models found that, the page says so under the fact. A fact that is not on the list was not looked for.
+- **The list of facts** was drafted and reviewed by language models. One person of the field (Junhao Chen) has read this page and left 14 notes, printed under the items they concern. Each fact is one sentence written to search with, and a sentence can leave out a hypothesis of the theorem it names; where two stronger models found that, the page says so under the fact. A fact that is not on the list was not looked for.
 
 ## Correct or extend this page
 
@@ -73,12 +73,16 @@ One of the two models named 6 more; they are in `packs/optimization.route.jsonl`
 
 Answer: a special case.
 
+Note from a reviewer of the field (Junhao Chen, 2026-12-28): Mathlib at the base commit (31ce06eaadf4a200c0e1407c5f10953cf606b8f8) already proves the full separating hyperplane theorem for a closed convex set and a point outside it (geometric_hahn_banach_closed_point in Mathlib/Analysis/LocallyConvex/Separation.lean). Moreover, the listed special-case theorem exists_dual only separates a vector from a linear subspace and follows directly from Mathlib's Submodule.exists_dual_map_eq_bot_of_notMem (Mathlib/LinearAlgebra/Dual/Lemmas.lean, same commit), which the base-library check did not detect.
+
 - [`exists_dual`](https://github.com/leanprover-community/riemann-hypothesis/blob/0ca81d6329f57a9987329221c974350bdc370e4d/src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/ExistsElementsSelmerFormsSmallCorank.lean#L73) (a special case; a stronger model, against the Lean statement; in the base library: follows in a few lines from `Submodule.dualCoannihilator_dualAnnihilator_eq` (a proof compiled)): Let V be a vector space over a field K, let S be a subspace of V, and let u be a vector of V not lying in S. Then there exists a linear functional φ from V to K with φ(u) = 1 and φ(x) = 0 for every x in S.
 - Lemmas that a proof could use (2): [`exists_min_norm`](https://github.com/leanprover-community/riemann-hypothesis/blob/0ca81d6329f57a9987329221c974350bdc370e4d/src/Development/AutomorphicSpectrum/Proofs/BlockDecomposition/KFiniteVectorsDense.lean#L25), [`exists_support`](https://github.com/leanprover-community/riemann-hypothesis/blob/0ca81d6329f57a9987329221c974350bdc370e4d/src/Development/AbelianVarietyTheory/Proofs/IwasawaDecomposition/ExistsConjugateModelSameThetaFunctions.lean#L181). Descriptions are in the pack.
 
 **A2:** Every point in the convex hull of a subset S of R^n can be written as a convex combination of at most n + 1 points of S.
 
 Answer: only a lemma that a proof of it could use.
+
+Note from a reviewer of the field (Junhao Chen, 2026-12-28): Mathlib at the base commit (31ce06eaadf4a200c0e1407c5f10953cf606b8f8) already contains Caratheodory's theorem via convexHull_eq_union and eq_pos_convex_span_of_mem_convexHull in Mathlib/Analysis/Convex/Caratheodory.lean.
 
 - Lemmas that a proof could use (2): [`exists_indep_rep`](https://github.com/leanprover-community/riemann-hypothesis/blob/0ca81d6329f57a9987329221c974350bdc370e4d/src/CompanionTheory/SpectralGeometry/LocalGlobalProofs/ConvexCones/VoronoiFanIsPolyhedral.lean#L577), [`simplex_point_mem_of_convex_of_vertices_mem`](https://github.com/leanprover-community/riemann-hypothesis/blob/0ca81d6329f57a9987329221c974350bdc370e4d/src/Development/AutomorphicArithmetic/AutomorphicVarieties/LiteratureResults/KTheoryStability/ReductionBoundsTorsion/WhittakerSmoothForms/ActHomApply.lean#L409). Descriptions are in the pack.
 
@@ -104,6 +108,8 @@ Answer: only a lemma that a proof of it could use.
 
 Answer: only a lemma that a proof of it could use.
 
+Note from a reviewer of the field (Junhao Chen, 2026-12-28): Confirmed imprecise as written. The symbols g and Z(x) are undefined, Z must be nonempty and compact, and for jointly continuous f(x, z) convex in x on an open convex set, the directional-derivative formula g'(x; d) = max_{z in Z(x)} f'_x(x, z; d) holds without differentiability in x, making the added remark misleading.
+
 Note on the sentence above: two stronger models that checked it find it imprecise as written. The symbols g and Z(x) are never defined (g(x) = max_{z∈Z} f(x,z) and Z(x) is the set of maximizers). The added remark is also misleading: under the stated convexity of f(·,z), the directional-derivative formula holds without any differentiability in x. For example, f(x,z) = |x| with Z = {0} gives g'(0;d) = |d| = f'(0,0;d). A precise statement, proposed by a model: Let Z be compact and f: R^n × Z → R continuous with f(·,z) convex for each z ∈ Z. Define g(x) = max_{z∈Z} f(x,z) and Z(x) = argmax_{z∈Z} f(x,z). Then g is convex and g'(x;d) = max_{z∈Z(x)} f'(x,z;d) for all x and d, where f'(x,z;d) is the directional derivative of f(·,z); if in addition each f(·,z) is differentiable, then ∂g(x) = conv{∇_x f(x,z) : z ∈ Z(x)}. Not yet confirmed by a person of the field.
 
 - Lemmas that a proof could use (2): [`hasDerivAt_local`](https://github.com/leanprover-community/riemann-hypothesis/blob/0ca81d6329f57a9987329221c974350bdc370e4d/src/CompanionTheory/HarishChandraModules/BesselParameterIntegrals/SmoothCyclicVectors/SmoothVec.lean#L69), [`line_deriv_eventually`](https://github.com/leanprover-community/riemann-hypothesis/blob/0ca81d6329f57a9987329221c974350bdc370e4d/src/ReciprocityTheory/AnalyticForms/PlurisubharmonicFunctions/PshRegMax.lean#L207). Descriptions are in the pack.
@@ -114,6 +120,8 @@ Note on the sentence above: two stronger models that checked it find it imprecis
 
 Answer: no match found.
 
+Note from a reviewer of the field (Junhao Chen, 2026-12-28): Incorrect as written (flagged by only one model, so not previously noted on this page). The statement does not specify that the primal is a minimization problem (for maximization the Lagrange dual gives an upper bound d* >= p*), nor does it state the common domain D or dual nonnegativity lambda >= 0.
+
 **B2:** For a convex optimization problem with affine equality constraints and convex inequality constraints f_i(x) <= 0, if there exists a strictly feasible point x in the relative interior of the domain such that f_i(x) < 0 for all i, then strong duality holds and the dual optimum is attained when the primal optimal value is finite.
 
 Answer: only a lemma that a proof of it could use.
@@ -123,6 +131,8 @@ Answer: only a lemma that a proof of it could use.
 **B3:** For a differentiable convex optimization problem satisfying Slater's condition, a primal-dual pair (x*, lambda*, nu*) is optimal if and only if it satisfies primal feasibility, dual feasibility, complementary slackness, and stationarity of the Lagrangian.
 
 Answer: only a lemma that a proof of it could use.
+
+Note from a reviewer of the field (Junhao Chen, 2026-12-28): Incomplete as written (missed by both automated checks). For KKT stationarity to be necessary at an optimum under Slater's condition, the objective and constraint functions must be differentiable on an open domain (typically R^n). Counterexample on a closed domain: minimizing f_0(x) = x over D = [0, 1] with no explicit inequality or equality constraints satisfies Slater's condition vacuously, yet the minimizer x* = 0 has grad f_0(0) = 1 != 0.
 
 - Lemmas that a proof could use (1): [`exists_support`](https://github.com/leanprover-community/riemann-hypothesis/blob/0ca81d6329f57a9987329221c974350bdc370e4d/src/Development/AbelianVarietyTheory/Proofs/IwasawaDecomposition/ExistsConjugateModelSameThetaFunctions.lean#L181). Descriptions are in the pack.
 
@@ -141,6 +151,8 @@ Answer: only a lemma that a proof of it could use.
 **B6:** Sion's minimax theorem: with X compact convex and Y convex, f(x,·) usc and quasiconcave in x, lsc and quasiconvex in y, then min_y max_x f = max_x min_y f; the usc/lsc conditions must be in the right variables.
 
 Answer: only a lemma that a proof of it could use.
+
+Note from a reviewer of the field (Junhao Chen, 2026-12-28): Confirmed incorrect as written. Because Y is not assumed compact, min_y need not be attained (counterexample: f(x, y) = exp(-y) on X = [0, 1] and Y = [0, +infinity)); the conclusion must use inf_y. The statement also swaps the variable positions in its semicontinuity/quasiconcavity clause.
 
 Note on the sentence above: two stronger models that checked it find it incorrect as written. Y is not assumed compact, so the minimum over y need not be attained. The correct conclusion is inf_y max_x f = max_x inf_y f. The statement also garbles its hypotheses: it writes "f(x,·) usc ... in x", omits the topological vector space setting, and ends with the vague clause "must be in the right variables". A precise statement, proposed by a model: Let X be a compact convex subset and Y a convex subset of (Hausdorff) topological vector spaces, and let f: X×Y→ℝ be such that f(·,y) is upper semicontinuous and quasiconcave on X for each y∈Y, and f(x,·) is lower semicontinuous and quasiconvex on Y for each x∈X. Then max_{x∈X} inf_{y∈Y} f(x,y) = inf_{y∈Y} max_{x∈X} f(x,y). Not yet confirmed by a person of the field.
 
@@ -161,6 +173,8 @@ Answer: only a lemma that a proof of it could use.
 **C3:** For a symmetric block matrix M = [[A, B], [B^T, C]] where A is positive definite, M is positive semidefinite if and only if the Schur complement C - B^T A^(-1) B is positive semidefinite.
 
 Answer: a special case.
+
+Note from a reviewer of the field (Junhao Chen, 2026-12-28): Confirmed special cases against the Lean statements. Both sc_schur_posDef (complex block matrices) and schur_posDef (scaled 1-by-1 top-left block over R) prove only the forward implication for positive definite matrices, rather than the full positive semidefinite equivalence.
 
 - [`sc_schur_posDef`](https://github.com/leanprover-community/riemann-hypothesis/blob/0ca81d6329f57a9987329221c974350bdc370e4d/src/ReciprocityTheory/SemistableReduction/SemiContractA.lean#L22) (a special case; judged by both models; not found in the base library by the checks): Let A be a positive definite complex k-by-k matrix, let B be a complex k-by-m matrix, and let D be a complex m-by-m matrix. If the block matrix with blocks A, B, the conjugate transpose of B, and D is positive definite, then the Schur complement D minus the conjugate transpose of B times the inverse of A times B is positive definite.
 - [`schur_posDef`](https://github.com/leanprover-community/riemann-hypothesis/blob/0ca81d6329f57a9987329221c974350bdc370e4d/src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/ExistsSmulEqSumVecMulVecSpanningFamily.lean#L74) (a special case; judged by both models; not found in the base library by the checks; a model names `Matrix.PosDef.fromBlocks₁₁` in Mathlib as a more general fact (not certified)): Let M be a real symmetric (n+1)×(n+1) positive definite matrix, indexed from 0 to n. Then the n×n matrix whose (i,j) entry is M₀₀Mᵢⱼ − Mᵢ₀M₀ⱼ, with indices i, j running over 1 to n, is also positive definite.
@@ -194,11 +208,15 @@ Answer: no match found.
 
 Answer: no match found.
 
+Note from a reviewer of the field (Junhao Chen, 2026-12-28): Confirmed incorrect as written. Strong convexity alone does not imply the bound: f must also be differentiable with L-Lipschitz gradient (L >= mu > 0), x* must be the unique minimizer, and x_k must be the gradient-descent iterates x_{k+1} = x_k - (1/L) grad f(x_k). Without L-smoothness, f(x) = x^4 + (1/2)x^2 is 1-strongly convex on R yet fixed step size 1/L diverges for sufficiently large x_0.
+
 Note on the sentence above: two stronger models that checked it find it imprecise as written. The statement never says that f is differentiable with an L-Lipschitz gradient (L-smooth), so L is undefined. It also never says that x_k are the gradient-descent iterates x_{k+1} = x_k - (1/L)∇f(x_k), or that x* is the minimizer. With those added, the bound is true. A precise statement, proposed by a model: Let f: R^n → R be μ-strongly convex and differentiable with L-Lipschitz gradient (0 < μ ≤ L), and let x* be its unique minimizer. Then the gradient descent iterates x_{k+1} = x_k - (1/L)∇f(x_k) satisfy ||x_k - x*||^2 ≤ (1 - μ/L)^k ||x_0 - x*||^2 for all k ≥ 0. Not yet confirmed by a person of the field.
 
 **D3:** Nesterov's accelerated method with step 1/L satisfies f(x_k)-f* <= 2L||x_0-x*||^2/(k+1)^2 for the standard FISTA-type momentum, for all k>=1.
 
 Answer: only a lemma that a proof of it could use.
+
+Note from a reviewer of the field (Junhao Chen, 2026-12-28): Confirmed incomplete as written. Omits that f: R^n -> R is convex and differentiable with L-Lipschitz gradient (L > 0), that a minimizer x* with value f* = f(x*) exists, and the exact FISTA/Nesterov momentum recurrence.
 
 Note on the sentence above: two stronger models that checked it find it imprecise as written. The statement never says what f and L are. It omits that f must be convex and differentiable with L-Lipschitz gradient, and that a minimizer x* with value f* exists. Without these hypotheses the bound has no meaning, and it fails for nonconvex f. The iteration is also only gestured at. A precise statement, proposed by a model: Let f: R^n -> R be convex and differentiable with L-Lipschitz gradient, and let x* be a minimizer with f* = f(x*). Run the iteration x_k = y_k - (1/L)∇f(y_k), t_{k+1} = (1+sqrt(1+4t_k^2))/2, y_{k+1} = x_k + ((t_k-1)/t_{k+1})(x_k - x_{k-1}), starting from y_1 = x_0 and t_1 = 1. Then f(x_k) - f* <= 2L||x_0 - x*||^2/(k+1)^2 for all k >= 1. Not yet confirmed by a person of the field.
 
@@ -207,6 +225,8 @@ Note on the sentence above: two stronger models that checked it find it imprecis
 **D4:** Subgradient method with constant step R/(G sqrt(k)) satisfies min_t f(x_t)-f* <= R G/ sqrt(k).
 
 Answer: no match found.
+
+Note from a reviewer of the field (Junhao Chen, 2026-12-28): Confirmed imprecise as written. Omits that f is convex on R^n, that subgradients satisfy ||g_t|| <= G, that ||x_1 - x*|| <= R for a minimizer x*, and that the minimum is taken over t = 1, ..., k.
 
 Note on the sentence above: two stronger models that checked it find it imprecise as written. The symbols R, G and k are never defined, and the statement omits the hypotheses the bound needs: f convex, subgradients bounded by G (f is G-Lipschitz), and R at least the distance from x_1 to a minimizer. It also does not say that the minimum is taken over the first k iterates. A precise statement, proposed by a model: Let f be convex and G-Lipschitz on a closed convex set X (all subgradients have norm at most G), let x* be a minimizer, and let ||x_1 - x*|| <= R. Then k steps of projected subgradient descent x_{t+1} = Π_X(x_t - η g_t), with g_t ∈ ∂f(x_t) and constant step η = R/(G√k), satisfy min_{1≤t≤k} f(x_t) - f(x*) <= RG/√k, and the same bound holds for f((1/k)Σ_{t=1}^k x_t) - f(x*). Not yet confirmed by a person of the field.
 
@@ -222,6 +242,8 @@ Answer: no match found.
 
 Answer: no match found.
 
+Note from a reviewer of the field (Junhao Chen, 2026-12-28): Confirmed incorrect at k = 0. For an arbitrary feasible initial point x_0, f(x_0) - f(x*) is not controlled by L D^2 (counterexample: any non-constant linear objective f(x) = c^T x on a compact convex set has L = 0, so 2 L D^2 / 2 = 0 < f(x_0) - f(x*) whenever x_0 is not optimal). The bound holds for k >= 1 and requires specifying a compact convex domain of diameter D.
+
 Note on the sentence above: two stronger models that checked it find it incorrect as written. The bound cannot hold at k=0, because x_0 is an arbitrary feasible point and f(x_0)-f* is not controlled by L D^2. The statement also never says that the domain is a compact convex set or that D is its diameter. A precise statement, proposed by a model: Let f be convex and L-smooth on a compact convex set 𝒟 with diameter D, and run Frank-Wolfe from any x_0 ∈ 𝒟 with step size γ_k = 2/(k+2). Then for all k ≥ 1, f(x_k) - f(x*) ≤ 2 L D^2/(k+2); more generally 2C_f/(k+2), where C_f ≤ L D^2 is the curvature constant. Not yet confirmed by a person of the field.
 
 ### Fenchel-young inequality
@@ -229,6 +251,8 @@ Note on the sentence above: two stronger models that checked it find it incorrec
 **R1:** f(x)+f*(y) >= <x,y>, with equality iff y is in the subdifferential of f at x.
 
 Answer: no match found.
+
+Note from a reviewer of the field (Junhao Chen, 2026-12-28): Confirmed imprecise as written. Omits that f: R^n -> (-infinity, +infinity] is proper; if f is identically +infinity, then f* is identically -infinity and f(x) + f*(y) is undefined.
 
 Note on the sentence above: two stronger models that checked it find it imprecise as written. The statement never says what f, f* and the subdifferential are. In particular it omits that f must be a proper function on R^n and that f* is its convex conjugate. Without properness the sum f(x)+f*(y) can be the undefined expression ∞−∞; for example, if f takes the value −∞ somewhere, then f* is identically +∞. A precise statement, proposed by a model: Let f: R^n → (−∞,+∞] be proper and let f*(y) = sup_z { <z,y> − f(z) } be its convex conjugate. Then f(x) + f*(y) ≥ <x,y> for all x, y (Fenchel–Young). Equality holds if and only if y ∈ ∂f(x), where ∂f(x) = { y : f(z) ≥ f(x) + <y, z−x> for all z }. Not yet confirmed by a person of the field.
 
@@ -246,6 +270,8 @@ Answer: only a lemma that a proof of it could use.
 
 Answer: only a lemma that a proof of it could use.
 
+Note from a reviewer of the field (Junhao Chen, 2026-12-28): Incorrect as written (flagged by only one model, so not previously noted on this page). Requires the domain of f to contain the line segment [x, y] (for example, f: R^n -> R or an open convex domain). Counterexample on a disconnected domain: f(x) = 0 on (-infinity, 0) and f(x) = 10 on (1, +infinity) has grad f = 0 everywhere (L = 0), yet f(2) = 10 > f(-1) + 0 + 0 = 0.
+
 - Lemmas that a proof could use (3): [`norm_taylor_le`](https://github.com/leanprover-community/riemann-hypothesis/blob/0ca81d6329f57a9987329221c974350bdc370e4d/src/Development/AbelianVarietyTheory/Proofs/TwistedOperators/ExistsSmoothCuspFormFrechetModerateGrowthRepStatement.lean#L363), [`taylor_le`](https://github.com/leanprover-community/riemann-hypothesis/blob/0ca81d6329f57a9987329221c974350bdc370e4d/src/GroundTheory/HeightsAndTheta/Heights/HilbertSamuel/PChartTaylorCover.lean#L46), [`taylor_two`](https://github.com/leanprover-community/riemann-hypothesis/blob/0ca81d6329f57a9987329221c974350bdc370e4d/src/Development/AutomorphicArithmetic/AutomorphicVarieties/LiteratureResults/LieGeometryGrowth/StepEx.lean#L372). Descriptions are in the pack.
 
 ### Lower complexity bound
@@ -261,6 +287,8 @@ Note on the sentence above: two stronger models that checked it find it imprecis
 **R5:** A twice differentiable f is convex iff its Hessian is PSD everywhere.
 
 Answer: only a lemma that a proof of it could use.
+
+Note from a reviewer of the field (Junhao Chen, 2026-12-28): Confirmed incorrect as written. Requires dom f to be open and convex; on a disconnected open domain such as (-infinity, 0) union (1, +infinity), a locally constant function has zero (hence PSD) Hessian everywhere yet is not convex.
 
 Note on the sentence above: two stronger models that checked it find it incorrect as written. The statement leaves out the condition on the domain. The second-order condition characterizes convexity only when dom f is open and convex. Under Boyd & Vandenberghe's definition, a function on a non-convex domain is not convex, even if its Hessian is PSD everywhere. A precise statement, proposed by a model: Let f be twice differentiable with open domain dom f. Then f is convex if and only if dom f is convex and ∇²f(x) ⪰ 0 for all x in dom f. Not yet confirmed by a person of the field.
 
