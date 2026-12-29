@@ -1,10 +1,10 @@
-# Imaging and tomography: candidate domain review (2026-12-29)
+# Imaging and tomography: domain review (2026-12-29)
 
 **Contributor:** Anas Bedraoui, Postdoctoral Fellow
 Human Genetics Department, College of Sciences, University of Texas Rio Grande Valley, Brownsville, TX, USA
 ORCID: 0000-0003-4069-5575
 
-**Provenance:** OpenAI ChatGPT assisted in drafting this technical audit, inspecting the pinned Lean statements, identifying candidate corrections, implementing numerical examples and running the CPU checks. It is offered for contributor and maintainer review. It is not represented as an independently human-signed review. The existing `fields/reviews.csv` (counted as human review) and original model answers remain unchanged. Proposed corrections have empty maintainer status fields. No unlicensed Lean source is reproduced: only declaration names, links and newly written mathematical explanations.
+**Provenance:** OpenAI ChatGPT assisted in drafting this technical audit, inspecting the pinned Lean statements, identifying candidate corrections, implementing numerical examples and running the CPU checks. Anas Bedraoui subsequently confirmed personal review of the findings and agreed to publish the notes under his name. The 30 concise reviewer notes have been added to `fields/reviews.csv`; original model answers remain unchanged. Proposed corrections have empty maintainer status fields. No unlicensed Lean source is reproduced: only declaration names, links and newly written mathematical explanations.
 
 ## Scope and findings
 
