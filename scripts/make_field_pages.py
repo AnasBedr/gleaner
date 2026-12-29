@@ -42,19 +42,21 @@ def library(r):
 
 
 def page(field):
-    o = json.load(open(os.path.join(PACKS, field + '.needs.json')))
-    rows = [json.loads(l) for l in open(os.path.join(PACKS, field + '.jsonl'))]
+    o = json.load(open(os.path.join(PACKS, field + '.needs.json'), encoding='utf-8'))
+    rows = [json.loads(l) for l in open(os.path.join(PACKS, field + '.jsonl'), encoding='utf-8')]
     strict = collections.Counter(n['answer'] for n in o['needs'])
     loose = collections.Counter(n['answer_if_one_model_is_enough'] for n in o['needs'])
     n = len(o['needs'])
     checks = {}
     cpath = os.path.join(BASE, 'fields', 'checks', field + '.csv')
     if os.path.exists(cpath):
-        checks = {r['need']: r for r in csv.DictReader(open(cpath))}
-    reviews = {}
+        checks = {r['need']: r for r in csv.DictReader(open(cpath, encoding='utf-8'))}
+    reviews = collections.defaultdict(list)
     rpath = os.path.join(BASE, 'fields', 'reviews.csv')
     if os.path.exists(rpath):
-        reviews = {(r['kind'], r['unit']): r for r in csv.DictReader(open(rpath)) if r['field'] == field}
+        for r in csv.DictReader(open(rpath, encoding='utf-8')):
+            if r['field'] == field:
+                reviews[(r['kind'], r['unit'])].append(r)
     by_need = collections.defaultdict(list)
     for r in rows:
         if r['theorem']:
@@ -87,6 +89,18 @@ def page(field):
     for x in o['needs']:
         areas.setdefault(x['area'], collections.Counter())[x['answer']] += 1
     out += [f"| {a.capitalize()} | {sum(c.values())} | {c['full statement']} | {c['special case']} | {c['lemma only']} | {c['no match found']} |" for a, c in areas.items()]
+    all_reviews = [r for rs_list in reviews.values() for r in rs_list]
+    reviewers = sorted({r['reviewer'] for r in all_reviews})
+    if all_reviews:
+        who_clause = (
+            f'One person of the field ({reviewers[0]}) has'
+            if len(reviewers) == 1
+            else f'{len(reviewers)} people of the field ({", ".join(reviewers)}) have'
+        )
+        note_word = 'note' if len(all_reviews) == 1 else 'notes'
+        review_sentence = f'. {who_clause} read this page and left {len(all_reviews)} {note_word}, printed under the items they concern'
+    else:
+        review_sentence = ''
     out += ['',
             '## Using this page', '',
             f'- **With an AI assistant:** give it `packs/README.md`, `packs/{field}.needs.json` and `packs/{field}.jsonl`, and ask your question. '
@@ -95,7 +109,7 @@ def page(field):
             'Read it before relying on a description: descriptions were written by a model.',
             '- **To take a theorem into your own Lean project:** the pack gives the command for each theorem whose proof needs only the base library; '
             'the steps are in `packs/README.md`.',
-            '- **The list of facts** was drafted and reviewed by language models' + (f'. One person of the field ({", ".join(sorted(set(r["reviewer"] for r in reviews.values())))}) has read this page and left {len(reviews)} notes, printed under the items they concern' if reviews else '') + '. Each fact is one sentence '
+            '- **The list of facts** was drafted and reviewed by language models' + review_sentence + '. Each fact is one sentence '
             'written to search with, and a sentence can leave out a hypothesis of the theorem it names; where two stronger models found that, '
             'the page says so under the fact. A fact that is not on the list was not looked for.', '',
             '## Correct or extend this page', '',
@@ -126,8 +140,8 @@ def page(field):
         who = f" ({r['named_after']})" if r['named_after'] else ''
         how = r['how'].split(' | ')[0].split(': ', 1)[-1]
         kind = '' if r.get('kind', '').startswith('published') else f" [{r.get('kind', '')}]"
-        note = reviews.get(('route', r['title']))
-        extra = f" Note from a reviewer of the field ({note['reviewer']}, {note['date']}): {note['finding']}" if note else ''
+        notes = reviews.get(('route', r['title']), [])
+        extra = ''.join(f" Note from a reviewer of the field ({note['reviewer']}, {note['date']}): {note['finding']}" for note in notes)
         return f"- **{r.get('status', '').capitalize()}:** [{r['title']}]({r['link']}){who}{kind}. {how}{extra} In the proof: {r['in_the_proof']}; its statement needs {r['concepts_of_the_proof_in_its_statement']} definitions of the proof."
     if res:
         out += ['What the field uses itself, named by both models:', ''] + [item(r) for r in res] + ['']
@@ -154,8 +168,7 @@ def page(field):
         if x['area'] != area:
             area = x['area']; out += [f'### {area.capitalize()}', '']
         out += [f"**{x['need']}:** {x['text']}", '', f"Answer: {A[x['answer']]}.", '']
-        rv = reviews.get(('need', x['need']))
-        if rv:
+        for rv in reviews.get(('need', x['need']), []):
             out += [f"Note from a reviewer of the field ({rv['reviewer']}, {rv['date']}): {rv['finding']}", '']
         ck = checks.get(x['need'])
         if ck and ck['flagged_by'] == 'both models':
